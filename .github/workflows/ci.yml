@@ -55,7 +55,9 @@ jobs:
           node-version: '22'
           cache: pnpm
           cache-dependency-path: frontend-web/pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
+      # pnpm 12 默认不会自动执行依赖构建脚本，未显式放行时会报 ERR_PNPM_IGNORED_BUILDS；
+      # 与 Dockerfile 保持一致跳过安装期脚本，esbuild/vue-demi 运行时由可选依赖提供
+      - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm build
 
   compose-config:
