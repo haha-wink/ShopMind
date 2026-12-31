@@ -1,0 +1,347 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" role="img" aria-label="ShopMind 系统架构图">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#f0fdfa"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="cardBrowser" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f5f3ff"/>
+    </linearGradient>
+    <linearGradient id="cardJava" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <linearGradient id="cardPython" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ecfdf5"/>
+    </linearGradient>
+    <linearGradient id="cardModel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#fff7ed"/>
+    </linearGradient>
+    <linearGradient id="storeMysql" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="storeRedis" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef2f2"/>
+      <stop offset="100%" stop-color="#fee2e2"/>
+    </linearGradient>
+    <linearGradient id="storePg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="100%" stop-color="#ede9fe"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#c7d2fe" opacity="0.55"/>
+    </pattern>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/>
+    </marker>
+    <style>
+      text { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", sans-serif; }
+      .h1 { font-weight: 700; fill: #0f172a; }
+      .muted { fill: #64748b; }
+      .pill-text { font-size: 12px; font-weight: 600; }
+      .box-title { font-size: 17px; font-weight: 700; fill: #0f172a; }
+      .box-sub { font-size: 12px; fill: #64748b; }
+      .item-title { font-size: 13px; font-weight: 600; fill: #1e293b; }
+      .item-sub { font-size: 11px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1600" height="1040" fill="url(#bg)"/>
+  <rect width="1600" height="1040" fill="url(#dots)" opacity="0.55"/>
+  <circle cx="1490" cy="70" r="150" fill="#a5b4fc" opacity="0.18"/>
+  <circle cx="90" cy="960" r="170" fill="#5eead4" opacity="0.16"/>
+
+  <!-- 顶部标题 -->
+  <g transform="translate(52, 34)">
+    <rect width="58" height="58" rx="16" fill="url(#brand)" filter="url(#softShadow)"/>
+    <path d="M22 35.5c3.8 2.8 7.6 4.2 11.5 4.2 4.3 0 7-1.9 7-4.7 0-2.6-1.9-3.8-7.1-4.9l-4.4-1c-5.2-1.1-8-3.5-8-7.9C21 16.2 25.8 13 33 13c3.7 0 7.1 1 10.2 3.1l-2.8 4.3c-2.4-1.7-4.9-2.5-7.6-2.5-3.7 0-5.8 1.5-5.8 4 0 2.3 1.7 3.4 6.7 4.5l4.4 1c5.6 1.2 8.5 3.8 8.5 8.4 0 5.3-5 8.9-12.5 8.9-4.5 0-8.8-1.5-12.7-4.5l2.6-4.7z" fill="#ffffff" opacity="0.95"/>
+    <text x="78" y="25" class="h1" font-size="30">ShopMind</text>
+    <text x="78" y="50" font-size="14" class="muted">可溯源 AI 电商客服 · 多 Agent 工作流 · 知识库 RAG · 三级记忆</text>
+    <g transform="translate(760, 9)">
+      <rect x="0" y="0" width="144" height="30" rx="15" fill="#eef2ff"/>
+      <circle cx="16" cy="15" r="4" fill="#4f46e5"/>
+      <text x="28" y="20" class="pill-text" fill="#4338ca">Spring Boot 3</text>
+      <rect x="156" y="0" width="142" height="30" rx="15" fill="#ecfdf5"/>
+      <circle cx="172" cy="15" r="4" fill="#0d9488"/>
+      <text x="184" y="20" class="pill-text" fill="#0f766e">LangGraph 多 Agent</text>
+      <rect x="310" y="0" width="128" height="30" rx="15" fill="#f5f3ff"/>
+      <circle cx="326" cy="15" r="4" fill="#7c3aed"/>
+      <text x="338" y="20" class="pill-text" fill="#6d28d9">Vue 3 + SSE</text>
+      <rect x="450" y="0" width="154" height="30" rx="15" fill="#fff7ed"/>
+      <circle cx="466" cy="15" r="4" fill="#ea580c"/>
+      <text x="478" y="20" class="pill-text" fill="#c2410c">PostgreSQL + pgvector</text>
+    </g>
+  </g>
+
+  <!-- 竖线分隔文档区 -->
+  <line x1="52" y1="118" x2="1548" y2="118" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- ===== 浏览器层 ===== -->
+  <g transform="translate(50, 146)">
+    <rect width="270" height="520" rx="24" fill="url(#cardBrowser)" stroke="#ddd6fe" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="20" y="20" width="52" height="30" rx="10" fill="#ede9fe"/>
+    <text x="46" y="40" font-size="13" font-weight="700" fill="#6d28d9" text-anchor="middle">01</text>
+    <text x="84" y="41" class="box-title">浏览器端</text>
+    <text x="20" y="72" class="box-sub">Vue 3 · TypeScript · Vite · Element Plus</text>
+    <rect x="20" y="92" width="230" height="1" fill="#ede9fe"/>
+
+    <g transform="translate(20, 110)">
+      <rect width="230" height="54" rx="12" fill="#ffffff" stroke="#ede9fe" filter="url(#softShadow)"/>
+      <text x="14" y="23" class="item-title">💬 流式对话界面</text>
+      <text x="14" y="42" class="item-sub">SSE token 渲染 · 状态条 · 错误重试</text>
+    </g>
+    <g transform="translate(20, 176)">
+      <rect width="230" height="54" rx="12" fill="#ffffff" stroke="#ede9fe" filter="url(#softShadow)"/>
+      <text x="14" y="23" class="item-title">🛍️ 商品卡片与落点页</text>
+      <text x="14" y="42" class="item-sub">/products/:id · /orders/:orderNo</text>
+    </g>
+    <g transform="translate(20, 242)">
+      <rect width="230" height="54" rx="12" fill="#ffffff" stroke="#ede9fe" filter="url(#softShadow)"/>
+      <text x="14" y="23" class="item-title">🕘 上滑加载历史对话</text>
+      <text x="14" y="42" class="item-sub">不设侧栏 · 微信风格时间 · 30 天保留</text>
+    </g>
+    <g transform="translate(20, 308)">
+      <rect width="230" height="54" rx="12" fill="#ffffff" stroke="#ede9fe" filter="url(#softShadow)"/>
+      <text x="14" y="23" class="item-title">🤝 售后与转人工提示</text>
+      <text x="14" y="42" class="item-sub">细致政策 · 选项降级 · 人工保底</text>
+    </g>
+    <g transform="translate(20, 374)">
+      <rect width="230" height="54" rx="12" fill="#ffffff" stroke="#ede9fe" filter="url(#softShadow)"/>
+      <text x="14" y="23" class="item-title">📱 响应式布局</text>
+      <text x="14" y="42" class="item-sub">≥375px 可用 · 单栏轻量体验</text>
+    </g>
+    <g transform="translate(20, 446)">
+      <rect width="230" height="44" rx="11" fill="#f5f3ff"/>
+      <text x="14" y="27" class="item-sub" fill="#6d28d9">生产态由 Java 同源托管 dist</text>
+    </g>
+  </g>
+
+  <!-- ===== Java 后端 ===== -->
+  <g transform="translate(370, 146)">
+    <rect width="400" height="520" rx="24" fill="url(#cardJava)" stroke="#bfdbfe" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="20" y="20" width="52" height="30" rx="10" fill="#dbeafe"/>
+    <text x="46" y="40" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">02</text>
+    <text x="84" y="41" class="box-title">Java 后端</text>
+    <text x="20" y="72" class="box-sub">Spring Boot 3 · Spring Security · MyBatis-Plus · 模块化单体</text>
+    <rect x="20" y="92" width="360" height="1" fill="#dbeafe"/>
+
+    <g transform="translate(20, 110)">
+      <rect width="360" height="56" rx="12" fill="#ffffff" stroke="#dbeafe" filter="url(#softShadow)"/>
+      <text x="14" y="24" class="item-title">🔐 认证与安全</text>
+      <text x="14" y="43" class="item-sub">JWT 登录 · 仅信自身注入 userId · 内部 HMAC 鉴权</text>
+    </g>
+    <g transform="translate(20, 178)">
+      <rect width="360" height="56" rx="12" fill="#ffffff" stroke="#dbeafe" filter="url(#softShadow)"/>
+      <text x="14" y="24" class="item-title">💼 业务事实唯一来源</text>
+      <text x="14" y="43" class="item-sub">会话 / 消息 / 商品 / 订单 / 物流 / 活动 / 知识文档</text>
+    </g>
+    <g transform="translate(20, 246)">
+      <rect width="360" height="56" rx="12" fill="#ffffff" stroke="#dbeafe" filter="url(#softShadow)"/>
+      <text x="14" y="24" class="item-title">⚡ 流量治理</text>
+      <text x="14" y="43" class="item-sub">20 次/分钟限流 · 并发流 1 · clientMessageId 幂等</text>
+    </g>
+    <g transform="translate(20, 314)">
+      <rect width="360" height="56" rx="12" fill="#ffffff" stroke="#dbeafe" filter="url(#softShadow)"/>
+      <text x="14" y="24" class="item-title">🔁 SSE 透传与重放</text>
+      <text x="14" y="43" class="item-sub">token / citation / card / tool_status / handoff / done</text>
+    </g>
+    <g transform="translate(20, 382)">
+      <rect width="360" height="56" rx="12" fill="#ffffff" stroke="#dbeafe" filter="url(#softShadow)"/>
+      <text x="14" y="24" class="item-title">📈 可观测与清理</text>
+      <text x="14" y="43" class="item-sub">requestId 全链路 · llm/tool 调用日志 · 30 天会话清理</text>
+    </g>
+    <g transform="translate(20, 450)">
+      <rect width="360" height="44" rx="11" fill="#eff6ff"/>
+      <text x="14" y="27" class="item-sub" fill="#1d4ed8">对外同源 REST /api/** · 对 Python 走 /internal/v1/**</text>
+    </g>
+  </g>
+
+  <!-- ===== Python AI 服务 ===== -->
+  <g transform="translate(820, 146)">
+    <rect width="430" height="520" rx="24" fill="url(#cardPython)" stroke="#a7f3d0" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="20" y="20" width="52" height="30" rx="10" fill="#d1fae5"/>
+    <text x="46" y="40" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">03</text>
+    <text x="84" y="41" class="box-title">Python AI 服务</text>
+    <text x="20" y="72" class="box-sub">FastAPI · LangGraph · Pydantic v2 · 只做 Agent 推理</text>
+    <rect x="20" y="92" width="390" height="1" fill="#a7f3d0"/>
+
+    <g transform="translate(20, 110)">
+      <rect width="390" height="64" rx="12" fill="#ffffff" stroke="#d1fae5" filter="url(#softShadow)"/>
+      <text x="14" y="23" class="item-title">🧭 LangGraph 主编排</text>
+      <text x="14" y="41" class="item-sub">InputGuard → 记忆/意图路由 → 子 Agent → 生成 → OutputGuard</text>
+      <text x="14" y="55" class="item-sub">单轮步数上限 8 · 检查点持久化</text>
+    </g>
+    <g transform="translate(20, 186)">
+      <rect width="390" height="64" rx="12" fill="#ffffff" stroke="#d1fae5" filter="url(#softShadow)"/>
+      <text x="14" y="23" class="item-title">🧩 五个子 Agent + 工具白名单</text>
+      <text x="14" y="41" class="item-sub">导购 · 订单查询 · 售后处理 · 活动咨询 · 通用知识</text>
+      <text x="14" y="55" class="item-sub">ScopedToolClient 越权拦截 · 只读业务工具</text>
+    </g>
+    <g transform="translate(20, 262)">
+      <rect width="390" height="64" rx="12" fill="#ffffff" stroke="#d1fae5" filter="url(#softShadow)"/>
+      <text x="14" y="23" class="item-title">🧠 三级记忆体系</text>
+      <text x="14" y="41" class="item-sub">上下文 20 轮 · 短期摘要/槽位 · 长期偏好画像</text>
+      <text x="14" y="55" class="item-sub">按 userId / conversationId 隔离 · 画像冲突审计降级</text>
+    </g>
+    <g transform="translate(20, 338)">
+      <rect width="390" height="64" rx="12" fill="#ffffff" stroke="#d1fae5" filter="url(#softShadow)"/>
+      <text x="14" y="23" class="item-title">🔎 混合检索 RAG</text>
+      <text x="14" y="41" class="item-sub">向量 + BM25 中文分词 → RRF 融合 → Rerank 精排</text>
+      <text x="14" y="55" class="item-sub">权限/生效期过滤 · 阈值拦截 · 无依据拒答不编造</text>
+    </g>
+    <g transform="translate(20, 414)">
+      <rect width="390" height="64" rx="12" fill="#ffffff" stroke="#d1fae5" filter="url(#softShadow)"/>
+      <text x="14" y="23" class="item-title">🛟 降级与人工兜底</text>
+      <text x="14" y="41" class="item-sub">细致澄清 → 抛出转人工选项 → 自动接入人工</text>
+      <text x="14" y="55" class="item-sub">模型/工具故障 degraded / error 可重试</text>
+    </g>
+  </g>
+
+  <!-- ===== 模型服务 ===== -->
+  <g transform="translate(1300, 146)">
+    <rect width="250" height="520" rx="24" fill="url(#cardModel)" stroke="#fed7aa" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="20" y="20" width="52" height="30" rx="10" fill="#ffedd5"/>
+    <text x="46" y="40" font-size="13" font-weight="700" fill="#c2410c" text-anchor="middle">04</text>
+    <text x="84" y="41" class="box-title">模型平台</text>
+    <text x="20" y="72" class="box-sub">DashScope 通义百炼 · 单 Key</text>
+    <rect x="20" y="92" width="210" height="1" fill="#fed7aa"/>
+
+    <g transform="translate(20, 112)">
+      <rect width="210" height="96" rx="12" fill="#ffffff" stroke="#fed7aa" filter="url(#softShadow)"/>
+      <text x="14" y="25" class="item-title">对话生成</text>
+      <text x="14" y="45" class="item-sub">qwen-flash</text>
+      <text x="14" y="64" class="item-sub">路由 / 回复 / 摘要</text>
+      <text x="14" y="83" class="item-sub">温度可控 · 回复 ≤300 字</text>
+    </g>
+    <g transform="translate(20, 222)">
+      <rect width="210" height="96" rx="12" fill="#ffffff" stroke="#fed7aa" filter="url(#softShadow)"/>
+      <text x="14" y="25" class="item-title">向量化</text>
+      <text x="14" y="45" class="item-sub">text-embedding-v3</text>
+      <text x="14" y="64" class="item-sub">1024 维向量</text>
+      <text x="14" y="83" class="item-sub">知识切片 / 记忆召回</text>
+    </g>
+    <g transform="translate(20, 332)">
+      <rect width="210" height="96" rx="12" fill="#ffffff" stroke="#fed7aa" filter="url(#softShadow)"/>
+      <text x="14" y="25" class="item-title">重排</text>
+      <text x="14" y="45" class="item-sub">gte-rerank-v2</text>
+      <text x="14" y="64" class="item-sub">RAG 精排（可开关）</text>
+      <text x="14" y="83" class="item-sub">Top-K 阈值过滤</text>
+    </g>
+    <g transform="translate(20, 446)">
+      <rect width="210" height="44" rx="11" fill="#fff7ed"/>
+      <text x="14" y="27" class="item-sub" fill="#c2410c">HTTPS 外网调用 · 可替换</text>
+    </g>
+  </g>
+
+  <!-- ===== 连接箭头 ===== -->
+  <!-- 浏览器 <-> Java -->
+  <g>
+    <line x1="324" y1="386" x2="364" y2="386" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrowIndigo)" marker-start="url(#arrowIndigo)"/>
+    <rect x="322" y="330" width="46" height="42" rx="10" fill="#eef2ff" opacity="0.96"/>
+    <text x="345" y="347" font-size="10.5" font-weight="700" fill="#4338ca" text-anchor="middle">SSE</text>
+    <text x="345" y="361" font-size="10" fill="#6366f1" text-anchor="middle">/api</text>
+  </g>
+  <!-- Java <-> Python -->
+  <g>
+    <path d="M774 370 C 794 370, 800 370, 816 370" stroke="#0d9488" stroke-width="2.5" fill="none" marker-end="url(#arrowTeal)"/>
+    <path d="M816 418 C 800 418, 794 418, 778 418" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrowSlate)"/>
+    <rect x="772" y="284" width="46" height="56" rx="10" fill="#ecfdf5" opacity="0.96"/>
+    <text x="795" y="302" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">SSE</text>
+    <text x="795" y="316" font-size="9" fill="#0f766e" text-anchor="middle">HMAC</text>
+    <text x="795" y="330" font-size="9" fill="#64748b" text-anchor="middle">tool</text>
+  </g>
+  <!-- Python <-> 模型 -->
+  <g>
+    <line x1="1254" y1="386" x2="1294" y2="386" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrowOrange)" marker-start="url(#arrowOrange)"/>
+    <rect x="1252" y="332" width="44" height="42" rx="10" fill="#fff7ed" opacity="0.96"/>
+    <text x="1274" y="350" font-size="10" font-weight="700" fill="#c2410c" text-anchor="middle">HTTPS</text>
+    <text x="1274" y="364" font-size="9" fill="#ea580c" text-anchor="middle">API</text>
+  </g>
+
+  <!-- ===== 存储层 ===== -->
+  <g transform="translate(50, 752)">
+    <rect width="380" height="206" rx="22" fill="url(#storeMysql)" stroke="#bfdbfe" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="22" y="38" class="box-title">MySQL 8.4 · 业务库</text>
+    <text x="22" y="63" class="item-sub">用户 · 会话 · 消息 · 商品/SKU · 订单 · 物流</text>
+    <text x="22" y="84" class="item-sub">活动规则 · 知识文档 · 画像审计 · llm/tool 遥测</text>
+    <g transform="translate(22, 106)">
+      <rect width="336" height="34" rx="10" fill="#ffffff" opacity="0.8"/>
+      <text x="12" y="22" font-size="11" fill="#1d4ed8">16 张业务表 + 幂等增量迁移 + 30 天会话清理</text>
+    </g>
+    <text x="22" y="177" font-size="11" fill="#64748b">业务事实唯一数据源；Python 不直连 MySQL</text>
+
+    <g transform="translate(410, 0)">
+      <rect width="300" height="206" rx="22" fill="url(#storeRedis)" stroke="#fecaca" stroke-width="1.5" filter="url(#shadow)"/>
+      <text x="22" y="38" class="box-title">Redis 7 · 缓存与治理</text>
+      <text x="22" y="63" class="item-sub">滑动窗口限流 20 次/分钟</text>
+      <text x="22" y="84" class="item-sub">单用户并发流控制（1 路）</text>
+      <text x="22" y="105" class="item-sub">消息幂等键 · SSE 重放快照</text>
+      <g transform="translate(22, 126)">
+        <rect width="256" height="34" rx="10" fill="#ffffff" opacity="0.8"/>
+        <text x="12" y="22" font-size="11" fill="#b91c1c">maxmemory 64MB · allkeys-lru · 无持久化</text>
+      </g>
+      <text x="22" y="184" font-size="11" fill="#64748b">带密码访问 · 仅内网可达</text>
+    </g>
+
+    <g transform="translate(740, 0)">
+      <rect width="520" height="206" rx="22" fill="url(#storePg)" stroke="#ddd6fe" stroke-width="1.5" filter="url(#shadow)"/>
+      <text x="22" y="38" class="box-title">PostgreSQL 16 + pgvector · 向量与记忆</text>
+      <text x="22" y="63" class="item-sub">kb_chunk 知识切片与元数据（来源 / 版本 / 生效期）</text>
+      <text x="22" y="84" class="item-sub">conversation_memory 短期记忆 · user_long_term_memory 长期画像</text>
+      <text x="22" y="105" class="item-sub">profile_change_audit 画像审计 · LangGraph checkpoint</text>
+      <g transform="translate(22, 126)">
+        <rect width="476" height="34" rx="10" fill="#ffffff" opacity="0.8"/>
+        <text x="12" y="22" font-size="11" fill="#6d28d9">向量索引 + BM25 混合检索 · 严格按 userId / conversationId 隔离</text>
+      </g>
+      <text x="22" y="184" font-size="11" fill="#64748b">AES-GCM 加密敏感记忆字段 · 过期记忆自动抑制</text>
+    </g>
+
+    <g transform="translate(1290, 0)">
+      <rect width="260" height="206" rx="22" fill="#0f172a" filter="url(#shadow)"/>
+      <text x="22" y="38" font-size="16" font-weight="700" fill="#ffffff">设计原则</text>
+      <text x="22" y="72" font-size="12" fill="#cbd5e1">① 事实来自工具，知识来自 KB</text>
+      <text x="22" y="100" font-size="12" fill="#cbd5e1">② 答不了就拒答 / 转人工</text>
+      <text x="22" y="128" font-size="12" fill="#cbd5e1">③ 接口契约先行，事件同构</text>
+      <text x="22" y="156" font-size="12" fill="#cbd5e1">④ 单机 5 容器，2C2G 可运行</text>
+      <text x="22" y="184" font-size="12" fill="#93c5fd">⑤ 密钥不入库，日志全脱敏</text>
+    </g>
+  </g>
+
+  <!-- 存储连接线 -->
+  <path d="M520 666 C 520 706, 240 700, 240 748" stroke="#3b82f6" stroke-width="2.2" fill="none" marker-end="url(#arrowSlate)" opacity="0.8"/>
+  <path d="M600 666 C 600 706, 560 706, 560 748" stroke="#ef4444" stroke-width="2.2" fill="none" marker-end="url(#arrowSlate)" opacity="0.8"/>
+  <path d="M1035 666 C 1035 706, 1035 706, 1035 748" stroke="#7c3aed" stroke-width="2.2" fill="none" marker-end="url(#arrowSlate)" opacity="0.8"/>
+  <path d="M1000 418 C 1120 430, 1170 470, 1130 610 C 1120 650, 1070 700, 1050 748" stroke="#10b981" stroke-width="1.8" stroke-dasharray="6 5" fill="none" marker-end="url(#arrowTeal)" opacity="0.65"/>
+  <text x="1136" y="626" font-size="10.5" fill="#0f766e">检索 / 记忆 / checkpoint</text>
+
+  <!-- 底部说明 -->
+  <g transform="translate(52, 984)">
+    <text x="0" y="20" font-size="12" fill="#94a3b8">ShopMind V1 · 模块化单体 + AI 服务拆分 · 通过 HMAC 内部鉴权与严格数据边界保证安全</text>
+    <text x="1496" y="20" font-size="12" fill="#94a3b8" text-anchor="end">中文 / SSE 流式 / 可溯源 RAG / 多 Agent 降级</text>
+  </g>
+</svg>

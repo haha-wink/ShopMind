@@ -1,0 +1,62 @@
+server:
+  port: ${JAVA_PORT:8088}
+  shutdown: graceful
+
+spring:
+  application:
+    name: shopmind-backend
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:shopmind}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:shopmind}
+    password: ${MYSQL_PASSWORD:shopmind_mysql_dev_password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 5000
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DB:0}
+      timeout: 2s
+  jackson:
+    default-property-inclusion: non_null
+  servlet:
+    multipart:
+      max-request-size: 1MB
+      max-file-size: 1MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+shopmind:
+  ai-service-base-url: ${AI_SERVICE_BASE_URL:http://localhost:8002}
+  internal-api-token: ${INTERNAL_API_TOKEN:shopmind-dev-internal-token-change-me}
+  internal-hmac-secret: ${INTERNAL_HMAC_SECRET:shopmind-dev-hmac-secret-change-me}
+  jwt-secret: ${JWT_SECRET:shopmind-dev-jwt-secret-change-me-at-least-32-chars}
+  jwt-expire-minutes: ${JWT_EXPIRE_MINUTES:120}
+  rate-limit-per-user-per-minute: ${RATE_LIMIT_PER_USER_PER_MINUTE:20}
+  max-concurrent-streams-per-user: ${MAX_CONCURRENT_STREAMS_PER_USER:1}
+  sse-timeout-seconds: ${SSE_TIMEOUT_SECONDS:120}
+  reply-max-chars: ${REPLY_MAX_CHARS:300}
+  agent-max-steps: ${AGENT_MAX_STEPS:8}
+  web-dist-dir: ${WEB_DIST_DIR:frontend-web/dist}
+  conversation-retention-days: ${CONVERSATION_RETENTION_DAYS:30}
+  conversation-cleanup-ms: ${CONVERSATION_CLEANUP_MS:3600000}
+  conversation-cleanup-initial-delay-ms: ${CONVERSATION_CLEANUP_INITIAL_DELAY_MS:60000}
+  activity:
+    content-dir: ${ACTIVITY_CONTENT_DIR:content/activities}
+    cache-ttl-seconds: ${ACTIVITY_CACHE_TTL_SECONDS:30}
+    expire-check-ms: ${ACTIVITY_EXPIRE_CHECK_MS:60000}
+
+logging:
+  level:
+    root: ${LOG_LEVEL:INFO}
+    com.shopmind: ${LOG_LEVEL:INFO}
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%X{requestId:-}] [%thread] %logger{36} - %msg%n"

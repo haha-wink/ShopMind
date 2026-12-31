@@ -1,0 +1,17 @@
+.git
+.github
+.env
+.env.*
+!.env.prod.example
+.env.example
+.screenshots
+.pnpm-store
+docs
+**/node_modules
+**/target
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+frontend-web/.vite-temp
+deploy/images
