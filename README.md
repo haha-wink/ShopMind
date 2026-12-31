@@ -27,6 +27,7 @@
 - **混合检索链路**：pgvector 向量召回 + 轻量中文分词 BM25 → RRF 融合 → Rerank 精排 → 权限/生效期过滤 → 阈值拦截。
 - **引用可追溯**：检索结果带 `docNo / version / effectiveAt / sourceUrl`，政策结论标注引用；无可靠依据时拒绝编造并走降级提示。
 - **动态知识**：活动/政策支持本地 Markdown 同步、结构化写入 MySQL、过期自动失效。
+- **量化验证**：提供 81 篇隔离评测语料 + 225 条自然口语问题、Top K=5 的离线评测脚本与独立复核脚本；默认在线链路 Recall@5 97.4%、Hit@5 99.0%，详见 [RAG 检索量化评测报告](docs/eval/rag-v2-report.md)。
 
 ### 🧭 多 Agent 工作流：LangGraph 编排 + 工具权限白名单
 - `InputGuard → 记忆/意图路由 → 子 Agent / 检索 → 组装生成 → OutputGuard → 记忆写入`
@@ -232,8 +233,9 @@ ShopMind/
 │  └─ tests/                     # pytest 单元测试（152 条）
 ├─ deploy/                       # Docker Compose、数据库初始化/迁移脚本
 ├─ content/                      # 活动/政策 Markdown 内容源
-├─ scripts/                      # 一键部署、E2E 冒烟、知识入库、活动同步
-├─ docs/                         # 计划书、接口契约、架构设计、ADRs、部署手册、验收报告
+├─ scripts/                      # 一键部署、E2E 冒烟、知识入库、活动同步、RAG 评测
+│  └─ eval/                      # 独立评测语料/问题集、建库与结果复核脚本
+├─ docs/                         # 计划书、接口契约、架构设计、ADRs、部署手册、验收与评测报告
 ├─ docker-compose.yml            # 本地开发中间件编排
 ├─ .env.example                  # 本地开发环境变量模板（无真实密钥）
 ├─ .env.prod.example             # 生产环境变量模板（占位符）
@@ -252,8 +254,47 @@ ShopMind/
 | 前端类型检查 + 构建 | `cd frontend-web && pnpm build` | 通过 |
 | E2E 冒烟（13 项） | `python3 scripts/e2e_smoke.py --base-url http://127.0.0.1:8088` | 13/13 通过（本地与 Docker 等价环境） |
 | Docker 生产编排验证 | 5 容器 healthy、幂等迁移与 seed、内存核对 | 通过（空闲 ≈550 MiB，冒烟后 ≈603 MiB） |
+| RAG 检索离线评测 | `ai-service-python/.venv/Scripts/python.exe scripts/eval_rag.py` | Recall@5 97.4% / Hit@5 99.0%（225 条，Top K=5） |
 
 CI（[.github/workflows/ci.yml](.github/workflows/ci.yml)）包含 4 个 job：Java build & test、Python lint & test、Frontend typecheck & build、Compose config validation。
+
+---
+
+## 📊 RAG 检索量化评测
+
+评测**只测检索层**（召回 → RRF 融合 → 阈值 → Rerank → Top K），不调用生成 LLM，避免把生成质量混入召回指标。
+
+- **评测语料**：81 篇 / 81 个切片，存放在隔离 PostgreSQL 库 `shopmind_vector_eval`（不改动业务库）；包含同类政策/商品干扰文档，以及 4 篇已过期活动文档（用于检验生效期过滤与拒答）。
+- **评测问题**：225 条自然口语问题（可回答 192 条、应拒答 33 条），覆盖口语、短句、长场景、错别字与多意图；标签在评测前按业务文档固定，不由检索模型反推；语料与问题 SHA-256 指纹随结果保存。
+- **统一口径**：所有配置均使用生产 **Top K = 5**（小于语料文档数 81），并附带阈值敏感性分析；结果由独立脚本从逐题原始结果重算校验。
+- **已知局限**：语料与问题为合成构造（非线上真实流量日志），目前每篇 1 个切片、仅评估文档级检索，不代表最终回答正确率，也未基于本评测集调参。
+
+### 总体结果（默认在线链路与消融）
+
+| 配置 | Recall@1 | Recall@3 | Recall@5 | Hit@1 | Hit@3 | Hit@5 | MRR@5 | 负样本空召回率 | 平均延迟 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 混合检索 + Rerank（默认在线） | 82.5% | 93.8% | 97.4% | 90.6% | 95.8% | 99.0% | 0.937 | 12.1% | 336.7ms |
+| 混合检索（关闭 Rerank） | 83.1% | 93.5% | 95.6% | 91.7% | 96.4% | 97.4% | 0.941 | 0.0% | 34.8ms* |
+| 仅向量召回 | 80.7% | 93.8% | 95.8% | 89.1% | 96.4% | 97.4% | 0.928 | 0.0% | 34.5ms* |
+| 仅 BM25 召回 | 75.5% | 88.5% | 91.9% | 81.8% | 91.1% | 93.8% | 0.870 | 39.4% | 35.4ms* |
+
+\* 离线消融模式复用查询向量缓存，延迟不代表线上链路；默认在线链路端到端实测 P50 325.7ms / P95 417.7ms。
+
+**主要发现**：Rerank 主要提升 Top5 覆盖率（Recall@5 95.6% → 97.4%），但本评测中多意图（Recall@1 43.3%、Recall@5 83.3%）与负样本/过期活动拒答仍是短板（在线负样本空召回率仅 12.1%，过期活动 0%）；将 Rerank 阈值从 0.08 提高到 0.14~0.16 可显著提升拒答但会牺牲少量召回，属于明确的线上调参方向，当前未默认改动。
+
+### 复现方式
+
+```bash
+cd ai-service-python
+# 1) 把评测语料写入隔离库 shopmind_vector_eval（需要 .env 中的 PostgreSQL 与 DashScope 配置）
+uv run python ../scripts/eval/build_eval_corpus.py
+# 2) 运行检索评测，生成 docs/eval/rag-v2-report.md 与 rag-v2-results.json
+uv run python ../scripts/eval_rag.py
+# 3) 独立复核指标、标签完整性、指纹与 Top K 约束
+uv run python ../scripts/eval/verify_rag_eval.py
+```
+
+评测文件：[报告](docs/eval/rag-v2-report.md) · [原始结果](docs/eval/rag-v2-results.json) · [评测语料](scripts/eval/rag_eval_corpus.json) · [评测问题](scripts/eval/rag_eval_queries.json) · [建库脚本](scripts/eval/build_eval_corpus.py) · [复核脚本](scripts/eval/verify_rag_eval.py) · [评测脚本](scripts/eval_rag.py)
 
 ---
 
@@ -271,6 +312,7 @@ CI（[.github/workflows/ci.yml](.github/workflows/ci.yml)）包含 4 个 job：J
 | [ADR](docs/adr/0001-modular-monolith-java-python-split.md) | 架构决策：模块化单体拆分、模型选型、SSE 契约与 Checkpoint |
 | [部署手册](docs/deployment.md) | 2C2G 单机部署、配置、验收、运维与常见问题 |
 | [V1 验收报告](docs/v1-acceptance-report.md) | 验收口径、测试与联调实测记录 |
+| [RAG 检索量化评测报告](docs/eval/rag-v2-report.md) | v2 独立评测集、Top-K 召回率、消融对比、阈值敏感性与失败样本 |
 | [文档索引](docs/README.md) | 全部文档导航 |
 
 ---
